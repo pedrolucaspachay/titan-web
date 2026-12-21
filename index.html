@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Titán Yogur Griego | Energía Real</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+  <style>
+    @keyframes marquee { 0% { transform: translateX(0%); } 100% { transform: translateX(-50%); } }
+    .animate-marquee { display: flex; width: max-content; animation: marquee 22s linear infinite; }
+    .modal-bg { background: rgba(0, 0, 0, 0.55); backdrop-filter: blur(4px); }
+  </style>
+</head>
+<body class="bg-white text-neutral-900 font-sans antialiased">
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-neutral-200">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2">
+        <img id="logo" src="img/logo-titan.png" alt="Titán" class="h-10 w-auto object-contain" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden')" />
+        <span class="hidden font-black text-2xl tracking-tight">TITÁN</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-semibold">
+        <a href="#sabores" class="hover:opacity-60">Sabores</a>
+        <a href="#combos" class="hover:opacity-60">Combos</a>
+        <a href="#puntos" class="hover:opacity-60">Puntos de venta</a>
+        <button onclick="openPopup()" class="hover:opacity-60 underline underline-offset-4">Beneficios</button>
+      </nav>
+      <div class="flex items-center gap-3">
+        <a id="ig-link" href="https://www.instagram.com/titan_yogurgriego/" target="_blank" class="text-sm font-semibold hover:opacity-60 hidden sm:inline">Instagram</a>
+        <button onclick="toggleCart()" class="bg-black text-white px-4 py-2 rounded-full text-sm font-bold flex items-center gap-2 hover:bg-neutral-800">
+          Pedido (<span id="cart-count">0</span>)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTENEDOR DINÁMICO -->
+  <main id="app">
+    <!-- HERO -->
+    <section id="sec-hero" class="max-w-6xl mx-auto px-4 py-14 md:py-20 grid md:grid-cols-2 gap-10 items-center">
+      <div>
+        <h1 id="hero-title" class="text-4xl md:text-6xl font-black tracking-tight leading-none mb-4"></h1>
+        <p id="hero-subtitle" class="text-lg text-neutral-600 mb-8 max-w-md"></p>
+        <div class="flex flex-wrap gap-3">
+          <a href="#sabores" id="hero-cta" class="bg-black text-white px-7 py-3.5 rounded-full font-bold hover:bg-neutral-800 transition"></a>
+          <button onclick="openPopup()" class="border-2 border-black px-7 py-3.5 rounded-full font-bold hover:bg-neutral-100 transition">Quiero mi beneficio</button>
+        </div>
+      </div>
+      <div class="rounded-3xl overflow-hidden bg-neutral-100 aspect-[4/3] flex items-center justify-center">
+        <img id="hero-img" src="" alt="Titán Yogur Griego" class="w-full h-full object-cover" />
+      </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div id="sec-marquee" class="bg-black text-white py-3 overflow-hidden whitespace-nowrap font-extrabold tracking-widest text-sm uppercase">
+      <div id="marquee-track" class="animate-marquee"></div>
+    </div>
+
+    <!-- SABORES -->
+    <section id="sabores" class="max-w-6xl mx-auto px-4 py-16">
+      <div class="text-center max-w-xl mx-auto mb-12">
+        <h2 id="sabores-title" class="text-3xl md:text-4xl font-black mb-2"></h2>
+        <p id="sabores-subtitle" class="text-neutral-600"></p>
+      </div>
+      <div id="sabores-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- COMBOS FIJOS (PAYPHONE / DEUNA) -->
+    <section id="combos" class="bg-neutral-50 py-16 border-y border-neutral-200">
+      <div class="max-w-6xl mx-auto px-4">
+        <div class="text-center max-w-xl mx-auto mb-12">
+          <h2 id="combos-title" class="text-3xl md:text-4xl font-black mb-2"></h2>
+          <p id="combos-subtitle" class="text-neutral-600"></p>
+        </div>
+        <div id="combos-grid" class="grid md:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- PUNTOS DE VENTA (SIN MAPA) -->
+    <section id="puntos" class="max-w-4xl mx-auto px-4 py-16 text-center">
+      <h2 id="puntos-title" class="text-3xl md:text-4xl font-black mb-4"></h2>
+      <p id="puntos-frase" class="text-xl text-neutral-700 font-medium mb-12 max-w-2xl mx-auto"></p>
+
+      <div class="bg-black text-white rounded-3xl p-8 md:p-10 text-left max-w-2xl mx-auto">
+        <h3 id="barrio-title" class="text-2xl font-black mb-2"></h3>
+        <p id="barrio-subtitle" class="text-neutral-300 text-sm mb-6"></p>
+        <form name="barrio-titan" method="POST" data-netlify="true" class="grid sm:grid-cols-2 gap-4">
+          <input type="text" name="sector" required placeholder="Tu barrio o sector (ej. Manta 2000)" class="px-4 py-3 rounded-xl text-black w-full" />
+          <input type="text" name="tienda" required placeholder="Tienda, gym o minimarket cercano" class="px-4 py-3 rounded-xl text-black w-full" />
+          <input type="text" name="contacto" placeholder="Tu WhatsApp (opcional)" class="px-4 py-3 rounded-xl text-black w-full sm:col-span-2" />
+          <button type="submit" class="sm:col-span-2 bg-white text-black font-black py-3.5 rounded-xl hover:bg-neutral-200 transition">Enviar sugerencia →</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- SECCIONES EXTRA DINÁMICAS -->
+    <div id="extra-sections"></div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-neutral-200 py-8 text-center text-sm text-neutral-500">
+    <p class="font-bold text-black mb-1">TITÁN YOGUR GRIEGO</p>
+    <p>Hecho en Manta, Ecuador • <a id="footer-ig" href="https://www.instagram.com/titan_yogurgriego/" target="_blank" class="underline">@titan_yogurgriego</a></p>
+  </footer>
+
+  <!-- POPUP BENEFICIOS (ESTILO GYRA ADAPTADO A ECUADOR) -->
+  <div id="benefit-popup" class="hidden fixed inset-0 z-50 modal-bg flex items-center justify-center p-4">
+    <div class="bg-[#FDFCF7] text-[#112A75] rounded-3xl max-w-md w-full p-7 md:p-8 relative shadow-2xl border border-neutral-200">
+      <button onclick="closePopup()" class="absolute top-4 right-5 text-2xl font-black text-[#112A75] hover:opacity-60">×</button>
+      <p class="text-xs font-extrabold tracking-widest uppercase mb-3 flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-pink-300 inline-block"></span>
+        <span id="pop-badge"></span>
+      </p>
+      <h2 class="text-3xl md:text-4xl font-black italic leading-none tracking-tight mb-4">
+        <span id="pop-title"></span><br/>
+        <span id="pop-highlight" class="text-pink-400"></span>
+      </h2>
+      <p id="pop-subtitle" class="text-sm font-medium mb-6 text-[#112A75]"></p>
+      <form name="beneficios-titan" method="POST" data-netlify="true" class="space-y-4">
+        <div>
+          <label class="block text-[11px] font-bold uppercase tracking-wider mb-1">Nombre</label>
+          <input type="text" name="nombre" required placeholder="¿Cómo te llamas?" class="w-full bg-transparent border-b-2 border-[#112A75] py-2 text-sm focus:outline-none" />
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider mb-1">Correo</label>
+            <input type="email" name="email" required placeholder="tu@correo.com" class="w-full bg-transparent border-b-2 border-[#112A75] py-2 text-sm focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider mb-1">Cumpleaños</label>
+            <input type="text" name="cumpleanos" placeholder="dd / mm" class="w-full bg-transparent border-b-2 border-[#112A75] py-2 text-sm focus:outline-none" />
+          </div>
+        </div>
+        <button id="pop-cta" type="submit" class="w-full bg-[#112A75] text-white font-black italic py-3.5 rounded-full mt-2 hover:opacity-90 transition"></button>
+        <button id="pop-dismiss" type="button" onclick="closePopup()" class="w-full text-center text-xs underline opacity-70 hover:opacity-100 mt-1"></button>
+      </form>
+    </div>
+  </div>
+
+  <!-- CARRITO LATERAL WHATSAPP -->
+  <div id="cart-drawer" class="hidden fixed inset-0 z-50 modal-bg flex justify-end">
+    <div class="bg-white w-full max-w-sm h-full p-6 flex flex-col shadow-2xl">
+      <div class="flex justify-between items-center border-b pb-4">
+        <h3 class="font-black text-xl">Tu Pedido</h3>
+        <button onclick="toggleCart()" class="text-2xl font-bold">×</button>
+      </div>
+      <div id="cart-items" class="flex-1 overflow-y-auto py-4 space-y-3 text-sm"></div>
+      <div class="border-t pt-4 space-y-3">
+        <div class="flex justify-between font-black text-lg">
+          <span>Total estimado:</span>
+          <span id="cart-total">$0.00</span>
+        </div>
+        <button onclick="sendWhatsApp()" class="w-full bg-green-600 text-white font-black py-3.5 rounded-full hover:bg-green-700 transition">
+          Pedir por WhatsApp →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let siteData = null;
+    let cart = [];
+
+    function openPopup() { document.getElementById('benefit-popup').classList.remove('hidden'); }
+    function closePopup() { document.getElementById('benefit-popup').classList.add('hidden'); }
+    function toggleCart() { document.getElementById('cart-drawer').classList.toggle('hidden'); }
+
+    function addToCart(nombre, tamano, precio) {
+      const key = `${nombre} (${tamano})`;
+      const existing = cart.find(i => i.key === key);
+      if (existing) existing.qty += 1;
+      else cart.push({ key, precio, qty: 1 });
+      renderCart();
+      if (document.getElementById('cart-drawer').classList.contains('hidden')) toggleCart();
+    }
+
+    function changeQty(idx, delta) {
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      renderCart();
+    }
+
+    function renderCart() {
+      const count = cart.reduce((s, i) => s + i.qty, 0);
+      const total = cart.reduce((s, i) => s + i.precio * i.qty, 0);
+      document.getElementById('cart-count').textContent = count;
+      document.getElementById('cart-total').textContent = `$${total.toFixed(2)}`;
+      const container = document.getElementById('cart-items');
+      if (!cart.length) {
+        container.innerHTML = '<p class="text-neutral-400 text-center py-8">Tu pedido está vacío.</p>';
+        return;
+      }
+      container.innerHTML = cart.map((item, idx) => `
+        <div class="flex justify-between items-center bg-neutral-50 p-3 rounded-xl">
+          <div>
+            <p class="font-bold">${item.key}</p>
+            <p class="text-neutral-500">$${item.precio.toFixed(2)} c/u</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="changeQty(${idx}, -1)" class="w-7 h-7 rounded-full border font-bold">-</button>
+            <span class="font-bold w-4 text-center">${item.qty}</span>
+            <button onclick="changeQty(${idx}, 1)" class="w-7 h-7 rounded-full border font-bold">+</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function sendWhatsApp() {
+      if (!cart.length) return;
+      const lines = cart.map(i => `• ${i.qty}x ${i.key} ($${(i.precio * i.qty).toFixed(2)})`).join('%0A');
+      const total = cart.reduce((s, i) => s + i.precio * i.qty, 0).toFixed(2);
+      const msg = `Hola Titán Yogur Griego, quiero hacer este pedido:%0A${lines}%0A%0ATotal: $${total}`;
+      window.open(`https://wa.me/${siteData.general.whatsapp}?text=${msg}`, '_blank');
+    }
+
+    fetch('data/site.json')
+      .then(r => r.json())
+      .then(data => {
+        siteData = data;
+        // General
+        document.getElementById('logo').src = data.general.logo;
+        document.getElementById('ig-link').href = data.general.instagram;
+        document.getElementById('footer-ig').href = data.general.instagram;
+        if (!data.general.hero_visible) document.getElementById('sec-hero').style.display = 'none';
+        document.getElementById('hero-title').textContent = data.general.hero_title;
+        document.getElementById('hero-subtitle').textContent = data.general.hero_subtitle;
+        document.getElementById('hero-cta').textContent = data.general.hero_cta;
+        document.getElementById('hero-img').src = data.general.hero_image;
+
+        if (!data.general.marquee_visible) document.getElementById('sec-marquee').style.display = 'none';
+        document.getElementById('marquee-track').textContent = data.general.marquee_text.repeat(6);
+
+        // Popup
+        document.getElementById('pop-badge').textContent = data.popup.badge;
+        document.getElementById('pop-title').textContent = data.popup.title;
+        document.getElementById('pop-highlight').textContent = data.popup.highlight;
+        document.getElementById('pop-subtitle').textContent = data.popup.subtitle;
+        document.getElementById('pop-cta').textContent = data.popup.cta;
+        document.getElementById('pop-dismiss').textContent = data.popup.dismiss;
+        if (data.popup.visible) setTimeout(openPopup, 1200);
+
+        // Sabores
+        if (!data.sabores_section.visible) document.getElementById('sabores').style.display = 'none';
+        document.getElementById('sabores-title').textContent = data.sabores_section.title;
+        document.getElementById('sabores-subtitle').textContent = data.sabores_section.subtitle;
+        document.getElementById('sabores-grid').innerHTML = data.sabores
+          .filter(s => s.visible)
+          .map(s => `
+            <div class="rounded-3xl p-5 border border-neutral-200 flex flex-col" style="background:${s.color}">
+              <img src="${s.imagen}" alt="${s.nombre}" class="w-full h-48 object-cover rounded-2xl mb-4 bg-white/60" />
+              <h3 class="text-2xl font-black mb-1">${s.nombre}</h3>
+              <p class="text-sm text-neutral-700 mb-4 flex-1">${s.desc}</p>
+              <div class="grid grid-cols-2 gap-2">
+                <button onclick="addToCart('${s.nombre}', '150g', ${s.precio_150})" class="bg-white border border-black py-2 rounded-xl text-xs font-bold hover:bg-black hover:text-white transition">150g • $${s.precio_150.toFixed(2)}</button>
+                <button onclick="addToCart('${s.nombre}', '500g', ${s.precio_500})" class="bg-black text-white py-2 rounded-xl text-xs font-bold hover:bg-neutral-800 transition">500g • $${s.precio_500.toFixed(2)}</button>
+              </div>
+            </div>
+          `).join('');
+
+        // Combos
+        if (!data.combos_section.visible) document.getElementById('combos').style.display = 'none';
+        document.getElementById('combos-title').textContent = data.combos_section.title;
+        document.getElementById('combos-subtitle').textContent = data.combos_section.subtitle;
+        document.getElementById('combos-grid').innerHTML = data.combos
+          .filter(c => c.visible)
+          .map(c => `
+            <div class="bg-white rounded-3xl p-6 border-2 border-black flex flex-col justify-between">
+              <div>
+                <h3 class="text-xl font-black mb-1">${c.nombre}</h3>
+                <p class="text-3xl font-black mb-3">$${c.precio.toFixed(2)}</p>
+                <p class="text-sm text-neutral-600 mb-6">${c.desc}</p>
+              </div>
+              <div class="space-y-2">
+                <a href="${c.link_payphone}" target="_blank" class="block w-full text-center bg-orange-500 text-white font-bold py-2.5 rounded-xl hover:opacity-90">Pagar con Payphone</a>
+                <a href="${c.link_deuna}" target="_blank" class="block w-full text-center bg-purple-700 text-white font-bold py-2.5 rounded-xl hover:opacity-90">Pagar con Deuna</a>
+              </div>
+            </div>
+          `).join('');
+
+        // Puntos de venta
+        if (!data.puntos_venta.visible) document.getElementById('puntos').style.display = 'none';
+        document.getElementById('puntos-title').textContent = data.puntos_venta.title;
+        document.getElementById('puntos-frase').textContent = data.puntos_venta.frase;
+        document.getElementById('barrio-title').textContent = data.puntos_venta.barrio_title;
+        document.getElementById('barrio-subtitle').textContent = data.puntos_venta.barrio_subtitle;
+
+        // Secciones extra
+        document.getElementById('extra-sections').innerHTML = (data.secciones_extra || [])
+          .filter(sec => sec.visible)
+          .map(sec => `
+            <section class="max-w-6xl mx-auto px-4 py-12 grid md:grid-cols-2 gap-8 items-center">
+              <div>
+                <h2 class="text-3xl font-black mb-3">${sec.title}</h2>
+                <p class="text-neutral-600 mb-5">${sec.text}</p>
+                ${sec.cta_text ? `<a href="${sec.cta_link || '#'}" class="inline-block bg-black text-white px-6 py-3 rounded-full font-bold">${sec.cta_text}</a>` : ''}
+              </div>
+              ${sec.image ? `<img src="${sec.image}" class="rounded-3xl w-full object-cover" />` : ''}
+            </section>
+          `).join('');
+      });
+
+    if (window.netlifyIdentity) {
+      window.netlifyIdentity.on("init", user => {
+        if (!user) window.netlifyIdentity.on("login", () => { document.location.href = "/admin/"; });
+      });
+    }
+  </script>
+</body>
+</html>
