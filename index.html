@@ -10,6 +10,8 @@
     @keyframes marquee { 0% { transform: translateX(0%); } 100% { transform: translateX(-50%); } }
     .animate-marquee { display: flex; width: max-content; animation: marquee 22s linear infinite; }
     .modal-bg { background: rgba(0, 0, 0, 0.55); backdrop-filter: blur(4px); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; scroll-behavior: smooth; }
   </style>
 </head>
 <body class="bg-white text-neutral-900 font-sans antialiased">
@@ -58,13 +60,17 @@
       <div id="marquee-track" class="animate-marquee"></div>
     </div>
 
-    <!-- SABORES -->
+    <!-- SABORES (CARRUSEL AUTOMÁTICO) -->
     <section id="sabores" class="max-w-6xl mx-auto px-4 py-16">
       <div class="text-center max-w-xl mx-auto mb-12">
         <h2 id="sabores-title" class="text-3xl md:text-4xl font-black mb-2"></h2>
         <p id="sabores-subtitle" class="text-neutral-600"></p>
       </div>
-      <div id="sabores-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      <div class="relative">
+        <button onclick="scrollSabores(-1)" class="hidden md:flex absolute -left-4 top-1/2 -translate-y-1/2 z-10 w-11 h-11 bg-black text-white rounded-full items-center justify-center font-black shadow-lg hover:bg-neutral-800 transition">‹</button>
+        <div id="sabores-grid" class="flex gap-6 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-2"></div>
+        <button onclick="scrollSabores(1)" class="hidden md:flex absolute -right-4 top-1/2 -translate-y-1/2 z-10 w-11 h-11 bg-black text-white rounded-full items-center justify-center font-black shadow-lg hover:bg-neutral-800 transition">›</button>
+      </div>
     </section>
 
     <!-- COMBOS FIJOS (PAYPHONE / DEUNA) -->
@@ -241,14 +247,15 @@
         document.getElementById('pop-dismiss').textContent = data.popup.dismiss;
         if (data.popup.visible) setTimeout(openPopup, 1200);
 
-        // Sabores
+        // Sabores (Carrusel automático)
         if (!data.sabores_section.visible) document.getElementById('sabores').style.display = 'none';
         document.getElementById('sabores-title').textContent = data.sabores_section.title;
         document.getElementById('sabores-subtitle').textContent = data.sabores_section.subtitle;
-        document.getElementById('sabores-grid').innerHTML = data.sabores
+        const saboresGrid = document.getElementById('sabores-grid');
+        saboresGrid.innerHTML = data.sabores
           .filter(s => s.visible)
           .map(s => `
-            <div class="rounded-3xl p-5 border border-neutral-200 flex flex-col" style="background:${s.color}">
+            <div class="min-w-[85%] sm:min-w-[46%] lg:min-w-[31%] snap-start rounded-3xl p-5 border border-neutral-200 flex flex-col shrink-0" style="background:${s.color}">
               <img src="${s.imagen}" alt="${s.nombre}" class="w-full h-48 object-cover rounded-2xl mb-4 bg-white/60" />
               <h3 class="text-2xl font-black mb-1">${s.nombre}</h3>
               <p class="text-sm text-neutral-700 mb-4 flex-1">${s.desc}</p>
@@ -258,6 +265,20 @@
               </div>
             </div>
           `).join('');
+
+        // Funciones del carrusel
+        window.scrollSabores = function(dir) {
+          const step = saboresGrid.firstElementChild ? saboresGrid.firstElementChild.offsetWidth + 24 : 320;
+          if (dir === 1 && saboresGrid.scrollLeft + saboresGrid.clientWidth >= saboresGrid.scrollWidth - 10) {
+            saboresGrid.scrollTo({ left: 0, behavior: 'smooth' });
+          } else {
+            saboresGrid.scrollBy({ left: dir * step, behavior: 'smooth' });
+          }
+        };
+
+        let autoPlay = setInterval(() => window.scrollSabores(1), 3500);
+        saboresGrid.addEventListener('mouseenter', () => clearInterval(autoPlay));
+        saboresGrid.addEventListener('mouseleave', () => autoPlay = setInterval(() => window.scrollSabores(1), 3500));
 
         // Combos
         if (!data.combos_section.visible) document.getElementById('combos').style.display = 'none';
