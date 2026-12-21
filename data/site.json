@@ -1,0 +1,78 @@
+{
+  "general": {
+    "logo": "img/logo-titan.png",
+    "whatsapp": "593962998622",
+    "instagram": "https://www.instagram.com/titan_yogurgriego/",
+    "hero_visible": true,
+    "hero_title": "ENERGÍA REAL. TEXTURA INCREÍBLE.",
+    "hero_subtitle": "Yogur griego artesanal en Manta. Alta proteína, 100% natural y sin espesantes.",
+    "hero_cta": "Armar mi pedido",
+    "hero_image": "img/hero-titan.jpg",
+    "marquee_visible": true,
+    "marquee_text": "SIN ESPESANTES • ALTA PROTEÍNA • 100% NATURAL • HECHO EN MANTA • SABOR REAL • "
+  },
+  "popup": {
+    "visible": true,
+    "badge": "SOLO PARA LOS PRIMEROS 100",
+    "title": "ESTO NO LO COMPARTIMOS CON",
+    "highlight": "CUALQUIERA.",
+    "subtitle": "Regístrate y accede a lanzamientos, promos y beneficios exclusivos de TITÁN.",
+    "name_placeholder": "¿Cómo te llamas?",
+    "email_placeholder": "tu@correo.com",
+    "bday_placeholder": "dd / mm",
+    "cta": "QUIERO SER PARTE →",
+    "dismiss": "No gracias, prefiero pagar más caro."
+  },
+  "sabores_section": {
+    "visible": true,
+    "title": "Nuestros Sabores",
+    "subtitle": "Elige tus favoritos en presentación de 150 g o 500 g y arma tu pedido directo a WhatsApp."
+  },
+  "sabores": [
+    { "visible": true, "nombre": "Natural", "color": "#E8F5E9", "desc": "Puro, cremoso y sin azúcar añadida. La base perfecta.", "precio_150": 1.75, "precio_500": 4.25, "imagen": "img/natural.jpg" },
+    { "visible": true, "nombre": "Café", "color": "#EFEBE9", "desc": "Intenso aroma y sabor a café tostado.", "precio_150": 1.75, "precio_500": 4.25, "imagen": "img/cafe.jpg" },
+    { "visible": true, "nombre": "Fresa", "color": "#FFEBEE", "desc": "Con jalea natural de fresas seleccionadas.", "precio_150": 1.75, "precio_500": 4.25, "imagen": "img/fresa.jpg" },
+    { "visible": true, "nombre": "Mora", "color": "#F3E5F5", "desc": "El toque ácido y dulce perfecto de la mora.", "precio_150": 1.75, "precio_500": 4.25, "imagen": "img/mora.jpg" },
+    { "visible": true, "nombre": "Frutos Rojos", "color": "#FCE4EC", "desc": "Nuestra mezcla antioxidante más pedida.", "precio_150": 1.75, "precio_500": 4.25, "imagen": "img/frutos-rojos.jpg" },
+    { "visible": true, "nombre": "Piña", "color": "#FFFDE7", "desc": "Fresco, tropical y naturalmente dulce.", "precio_150": 1.75, "precio_500": 4.25, "imagen": "img/pina.jpg" }
+  ],
+  "combos_section": {
+    "visible": true,
+    "title": "Planes y Combos Fijos",
+    "subtitle": "Paga en línea rápido y seguro con Payphone o Deuna. Entregas frescas cada 14 días."
+  },
+  "combos": [
+    {
+      "visible": true,
+      "nombre": "Titán Fit (24 vasos/mes)",
+      "precio": 37.80,
+      "desc": "Ideal para tu día a día y post-entreno. Entrega quincenal.",
+      "link_payphone": "https://payphone.app/",
+      "link_deuna": "https://deuna.app/"
+    },
+    {
+      "visible": true,
+      "nombre": "Titán Pro (8 tarrinas/mes)",
+      "precio": 30.60,
+      "desc": "Presentación de 500 g para casa o familia. Entrega quincenal.",
+      "link_payphone": "https://payphone.app/",
+      "link_deuna": "https://deuna.app/"
+    },
+    {
+      "visible": true,
+      "nombre": "Titán Mix (4 tarrinas + 12 vasos)",
+      "precio": 34.20,
+      "desc": "La combinación perfecta entre casa y llevar. Entrega quincenal.",
+      "link_payphone": "https://payphone.app/",
+      "link_deuna": "https://deuna.app/"
+    }
+  ],
+  "puntos_venta": {
+    "visible": true,
+    "title": "Encuéntranos",
+    "frase": "Encuentra a Titán en los principales puntos fitness, minimarkets y tiendas saludables de la ciudad.",
+    "barrio_title": "¿Quieres que lleguemos a tu barrio?",
+    "barrio_subtitle": "Déjanos tu sector y la tienda o gym que te queda cerca para ir a dejar Titán."
+  },
+  "secciones_extra": []
+}
