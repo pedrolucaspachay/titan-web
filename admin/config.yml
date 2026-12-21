@@ -1,0 +1,106 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "img"
+public_folder: "img"
+
+collections:
+  - name: "config"
+    label: "Editor de la Página Titán"
+    files:
+      - label: "Todo el Contenido"
+        name: "site"
+        file: "data/site.json"
+        fields:
+          - name: "general"
+            label: "Portada y Marca"
+            widget: "object"
+            fields:
+              - { name: "logo", label: "Logo (fondo blanco, letras negras)", widget: "image" }
+              - { name: "whatsapp", label: "WhatsApp (ej. 593962998622)", widget: "string" }
+              - { name: "instagram", label: "Link de Instagram", widget: "string" }
+              - { name: "hero_visible", label: "Mostrar Portada (Hero)", widget: "boolean", default: true }
+              - { name: "hero_title", label: "Título Principal", widget: "string" }
+              - { name: "hero_subtitle", label: "Subtítulo Principal", widget: "text" }
+              - { name: "hero_cta", label: "Texto del Botón", widget: "string" }
+              - { name: "hero_image", label: "Imagen Principal", widget: "image" }
+              - { name: "marquee_visible", label: "Mostrar Cinta en Movimiento", widget: "boolean", default: true }
+              - { name: "marquee_text", label: "Texto Cinta en Movimiento", widget: "string" }
+
+          - name: "popup"
+            label: "Popup de Beneficios (Estilo Gyra)"
+            widget: "object"
+            fields:
+              - { name: "visible", label: "Mostrar Popup al ingresar", widget: "boolean", default: true }
+              - { name: "badge", label: "Etiqueta superior", widget: "string" }
+              - { name: "title", label: "Título", widget: "string" }
+              - { name: "highlight", label: "Palabra resaltada", widget: "string" }
+              - { name: "subtitle", label: "Subtítulo", widget: "text" }
+              - { name: "cta", label: "Texto Botón Principal", widget: "string" }
+              - { name: "dismiss", label: "Texto para cerrar", widget: "string" }
+
+          - name: "sabores_section"
+            label: "Sección Sabores (Encabezado)"
+            widget: "object"
+            fields:
+              - { name: "visible", label: "Mostrar Sección Sabores", widget: "boolean", default: true }
+              - { name: "title", label: "Título", widget: "string" }
+              - { name: "subtitle", label: "Subtítulo", widget: "string" }
+
+          - name: "sabores"
+            label: "Catálogo de Sabores (Carrito WhatsApp)"
+            widget: "list"
+            fields:
+              - { name: "visible", label: "Mostrar este sabor", widget: "boolean", default: true }
+              - { name: "nombre", label: "Sabor", widget: "string" }
+              - { name: "color", label: "Color de fondo suave (Hex)", widget: "string" }
+              - { name: "desc", label: "Descripción", widget: "string" }
+              - { name: "precio_150", label: "Precio 150g ($)", widget: "number", value_type: "float" }
+              - { name: "precio_500", label: "Precio 500g ($)", widget: "number", value_type: "float" }
+              - { name: "imagen", label: "Foto del sabor", widget: "image" }
+
+          - name: "combos_section"
+            label: "Sección Combos (Encabezado)"
+            widget: "object"
+            fields:
+              - { name: "visible", label: "Mostrar Sección Combos", widget: "boolean", default: true }
+              - { name: "title", label: "Título", widget: "string" }
+              - { name: "subtitle", label: "Subtítulo", widget: "string" }
+
+          - name: "combos"
+            label: "Combos Fijos (Payphone / Deuna)"
+            widget: "list"
+            fields:
+              - { name: "visible", label: "Mostrar este combo", widget: "boolean", default: true }
+              - { name: "nombre", label: "Nombre del Combo", widget: "string" }
+              - { name: "precio", label: "Precio ($)", widget: "number", value_type: "float" }
+              - { name: "desc", label: "Descripción", widget: "text" }
+              - { name: "link_payphone", label: "Link de Pago Payphone", widget: "string" }
+              - { name: "link_deuna", label: "Link de Pago Deuna", widget: "string" }
+
+          - name: "puntos_venta"
+            label: "Puntos de Venta (Sin mapa)"
+            widget: "object"
+            fields:
+              - { name: "visible", label: "Mostrar Sección Puntos de Venta", widget: "boolean", default: true }
+              - { name: "title", label: "Título", widget: "string" }
+              - { name: "frase", label: "Frase principal", widget: "text" }
+              - { name: "barrio_title", label: "Título formulario barrio", widget: "string" }
+              - { name: "barrio_subtitle", label: "Subtítulo formulario barrio", widget: "string" }
+
+          - name: "secciones_extra"
+            label: "Secciones Extra (Duplicar / Agregar bloques)"
+            widget: "list"
+            required: false
+            types:
+              - label: "Bloque de Texto + Imagen"
+                name: "banner"
+                widget: "object"
+                fields:
+                  - { name: "visible", label: "Mostrar esta sección", widget: "boolean", default: true }
+                  - { name: "title", label: "Título", widget: "string" }
+                  - { name: "text", label: "Texto", widget: "text" }
+                  - { name: "image", label: "Imagen", widget: "image", required: false }
+                  - { name: "cta_text", label: "Texto Botón", widget: "string", required: false }
+                  - { name: "cta_link", label: "Enlace Botón", widget: "string", required: false }
